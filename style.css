@@ -1,8 +1,9 @@
 :root {
-  --bg-dark: #0e0717;
-  --panel-bg: #1a102b;
-  --card-bg: #271842;
-  --accent: #a855f7;
+  --bg-dark: #09101d;
+  --panel-bg: #111c30;
+  --card-bg: #1a2944;
+  --border-color: #2b4166;
+  --accent: #b91c1c;
   --torch-glow: #facc15;
   --text-main: #f8fafc;
   --text-muted: #cbd5e1;
@@ -14,26 +15,26 @@
 
 body {
   font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
-  background: radial-gradient(circle at top, #24103a, var(--bg-dark));
+  background: radial-gradient(circle at top, #172745, var(--bg-dark));
   color: var(--text-main);
   min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 16px;
+  padding: 10px;
 }
 
 .game-container {
   width: 100%;
-  max-width: 980px;
+  max-width: 900px;
   background-color: var(--panel-bg);
-  border: 2px solid #3b2266;
+  border: 2px solid var(--border-color);
   border-radius: 18px;
-  padding: 20px;
+  padding: 14px 18px;
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
 /* HUD */
@@ -42,7 +43,7 @@ body {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 
 .title-wrap {
@@ -52,47 +53,47 @@ body {
 }
 
 .hud h1 {
-  font-size: 1.55rem;
+  font-size: 1.4rem;
   color: #fef08a;
-  text-shadow: 0 2px 8px rgba(250, 204, 21, 0.35);
+  text-shadow: 0 2px 10px rgba(250, 204, 21, 0.35);
 }
 
 .retro-badge {
   font-size: 0.72rem;
-  background: #3b2266;
-  color: #e9d5ff;
-  padding: 3px 8px;
+  background: #7f1d1d;
+  color: #fecaca;
+  padding: 3px 10px;
   border-radius: 999px;
-  border: 1px solid #6b21a8;
+  border: 1px solid #b91c1c;
 }
 
-.stats { display: flex; gap: 12px; }
+.stats { display: flex; gap: 10px; }
 
 .stat-box {
   background: var(--bg-dark);
-  border: 1px solid #3b2266;
-  padding: 6px 14px;
+  border: 1px solid var(--border-color);
+  padding: 4px 12px;
   border-radius: 10px;
   text-align: center;
-  min-width: 95px;
+  min-width: 88px;
 }
 
-.stat-box span { display: block; font-size: 0.72rem; color: var(--text-muted); }
-.stat-box strong { font-size: 1.2rem; color: var(--torch-glow); }
+.stat-box span { display: block; font-size: 0.7rem; color: var(--text-muted); }
+.stat-box strong { font-size: 1.1rem; color: var(--torch-glow); }
 
 /* Üst Portre Seçim Barı */
 .portrait-bar {
   display: flex;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .portrait-btn {
   background: var(--card-bg);
-  border: 2px solid #3b2266;
+  border: 2px solid var(--border-color);
   border-radius: 12px;
-  padding: 6px 12px;
+  padding: 5px 10px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -107,7 +108,7 @@ body {
 }
 
 .portrait-btn.selected {
-  background: rgba(168, 85, 247, 0.3);
+  background: rgba(250, 204, 21, 0.16);
   border-color: var(--torch-glow);
   box-shadow: 0 0 14px rgba(250, 204, 21, 0.35);
 }
@@ -118,36 +119,36 @@ body {
 }
 
 .portrait-thumb {
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   object-fit: contain;
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
 }
 
 .portrait-fallback {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background: #130921;
+  background: #0f172a;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.3rem;
+  font-size: 1.2rem;
 }
 
 .portrait-info { text-align: left; }
-.portrait-info .p-name { display: block; font-size: 0.9rem; font-weight: bold; }
-.portrait-info .p-time { font-size: 0.78rem; color: var(--torch-glow); font-weight: bold; }
+.portrait-info .p-name { display: block; font-size: 0.85rem; font-weight: bold; }
+.portrait-info .p-time { font-size: 0.75rem; color: var(--torch-glow); font-weight: bold; }
 
-/* 2D NOSTALJİK SAHNE */
+/* 2D FIRAT KIŞ GECESİ SAHNESİ (16:9 Oranlı) */
 .stage {
   position: relative;
   width: 100%;
-  height: 360px;
+  aspect-ratio: 16 / 9;
   border-radius: 14px;
   overflow: hidden;
-  border: 3px solid #3b2266;
-  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.6);
+  border: 3px solid var(--border-color);
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.65);
 }
 
 .stage-bg {
@@ -155,26 +156,32 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
   z-index: 1;
+  user-select: none;
+  pointer-events: none;
 }
 
+/* Görseldeki sol kayalık (%23) - köprü (%54) - sağ kayalık (%23) hizası */
 .world {
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-columns: 28% 44% 28%;
+  grid-template-columns: 23% 54% 23%;
   z-index: 2;
 }
 
 /* Kayalık Üstü Karakter Konumları */
 .cliff {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-bottom: 142px;
+  position: relative;
+  height: 100%;
 }
 
 .cliff-characters {
+  position: absolute;
+  bottom: 42%;
+  left: 0;
+  right: 0;
   display: flex;
   justify-content: center;
   align-items: flex-end;
@@ -184,14 +191,14 @@ body {
 /* Köprü Alanı */
 .bridge-zone {
   position: relative;
-  display: flex;
-  align-items: flex-end;
-  padding-bottom: 132px;
+  height: 100%;
 }
 
 .bridge-walkers {
-  position: relative;
-  width: 100%;
+  position: absolute;
+  bottom: 43%;
+  left: 0;
+  right: 0;
   height: 130px;
   z-index: 4;
 }
@@ -199,17 +206,17 @@ body {
 /* Köprü Başında Bekleyen Parlayan Gaz Lambası */
 .idle-lantern {
   position: absolute;
-  bottom: 136px;
-  width: 34px;
-  height: 44px;
+  bottom: 43%;
+  width: 30px;
+  height: 40px;
   z-index: 3;
   transition: left 0.3s ease, opacity 0.2s ease;
   filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.95));
   animation: lanternFlicker 1.4s infinite alternate ease-in-out;
 }
 
-.idle-lantern.left { left: 4px; }
-.idle-lantern.right { left: calc(100% - 38px); }
+.idle-lantern.left { left: 2%; }
+.idle-lantern.right { left: calc(98% - 30px); }
 .idle-lantern.hidden { opacity: 0; }
 
 @keyframes lanternFlicker {
@@ -220,7 +227,8 @@ body {
 /* KOCA KAFA + SEVİMLİ 2D GÖVDE */
 .sprite-char {
   position: relative;
-  width: 60px;
+  width: 48px;
+  margin: 0 -6px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -229,14 +237,15 @@ body {
 }
 
 .sprite-char.selected-sprite {
-  filter: drop-shadow(0 0 10px var(--torch-glow));
-  transform: translateY(-9px);
+  filter: drop-shadow(0 0 12px var(--torch-glow));
+  transform: translateY(-10px);
+  z-index: 5;
 }
 
 .sprite-head-wrap {
-  width: 64px;
-  height: 64px;
-  margin-bottom: -12px;
+  width: 52px;
+  height: 52px;
+  margin-bottom: -10px;
   z-index: 3;
   display: flex;
   justify-content: center;
@@ -247,25 +256,26 @@ body {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.7));
 }
 
 .sprite-head-fallback {
-  width: 44px;
-  height: 44px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   background: #1e293b;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.6rem;
+  font-size: 1.4rem;
 }
 
 .sprite-body {
-  width: 52px;
-  height: 58px;
+  width: 44px;
+  height: 50px;
   overflow: visible;
   z-index: 2;
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.65));
 }
 
 /* Köprüde Yürüyen Grup */
@@ -274,13 +284,34 @@ body {
   bottom: 0;
   display: flex;
   align-items: flex-end;
-  gap: 2px;
+  gap: 4px;
   transition-property: left;
   transition-timing-function: linear;
 }
 
+.walker-group.walking {
+  animation: bridgeArc var(--walk-duration, 1000ms) ease-in-out forwards;
+}
+
 .walker-group.face-right {
   transform: scaleX(-1);
+}
+
+.walker-group.walking.face-right {
+  animation: bridgeArcRight var(--walk-duration, 1000ms) ease-in-out forwards;
+}
+
+/* Köprünün Yukarı Kavisi */
+@keyframes bridgeArc {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-20px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes bridgeArcRight {
+  0%   { transform: scaleX(-1) translateY(0); }
+  50%  { transform: scaleX(-1) translateY(-20px); }
+  100% { transform: scaleX(-1) translateY(0); }
 }
 
 /* Yürüme Animasyonları */
@@ -313,10 +344,10 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
-.status-message { font-size: 0.98rem; color: var(--text-muted); }
+.status-message { font-size: 0.92rem; color: var(--text-muted); }
 .status-message.win { color: var(--success); font-weight: bold; }
 .status-message.lose { color: var(--danger); font-weight: bold; }
 
@@ -329,12 +360,12 @@ button {
 }
 
 .btn-primary {
-  background: linear-gradient(180deg, #a855f7, #7e22ce);
+  background: linear-gradient(180deg, #dc2626, #991b1b);
   color: white;
-  padding: 12px 38px;
-  font-size: 1rem;
-  box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+  padding: 10px 34px;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4);
 }
 
 .btn-primary:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
-.btn-secondary { background: #3b2266; color: var(--text-main); padding: 8px 14px; }
+.btn-secondary { background: var(--card-bg); border: 1px solid var(--border-color); color: var(--text-main); padding: 7px 14px; }

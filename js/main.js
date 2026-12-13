@@ -42,6 +42,7 @@ function animateCrossing() {
 
   group.style.left = startPos;
   group.style.transitionDuration = `${totalDurationMs}ms`;
+  group.style.setProperty("--walk-duration", `${totalDurationMs}ms`);
 
   bridgeWalkers.innerHTML = "";
   bridgeWalkers.appendChild(group);

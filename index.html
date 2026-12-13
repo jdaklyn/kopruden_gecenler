@@ -12,7 +12,7 @@
     <header class="hud">
       <div class="title-wrap">
         <h1>Köprüden Geçenler</h1>
-        <span class="retro-badge">2004 → 2026</span>
+        <span class="retro-badge">Fırat Edition</span>
       </div>
       <div class="stats">
         <div class="stat-box">
@@ -30,93 +30,9 @@
     <!-- Üst Portre Seçim Barı -->
     <div id="portrait-bar" class="portrait-bar"></div>
 
-    <!-- Nostaljik 2D Gece Sahnesi -->
+    <!-- 2D Fırat Kış Gecesi Sahnesi -->
     <main class="stage">
-      <!-- Gökyüzü, Hilal, Yıldızlar, Deniz, Vapur, Kayalıklar ve Kütük Köprü (SVG Arka Plan) -->
-      <svg class="stage-bg" viewBox="0 0 960 360" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#1c0b2b" />
-            <stop offset="55%" stop-color="#31144d" />
-            <stop offset="100%" stop-color="#191645" />
-          </linearGradient>
-          <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#1e3a8a" />
-            <stop offset="100%" stop-color="#0f172a" />
-          </linearGradient>
-          <linearGradient id="cliffTopGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#d97706" />
-            <stop offset="100%" stop-color="#9a3412" />
-          </linearGradient>
-          <linearGradient id="cliffWallGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#7c2d12" />
-            <stop offset="50%" stop-color="#9f3a38" />
-            <stop offset="100%" stop-color="#450a0a" />
-          </linearGradient>
-          <linearGradient id="logGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#b45309" />
-            <stop offset="50%" stop-color="#7c2d12" />
-            <stop offset="100%" stop-color="#431407" />
-          </linearGradient>
-        </defs>
-
-        <!-- Gece Gökyüzü -->
-        <rect width="960" height="360" fill="url(#skyGrad)" />
-
-        <!-- Yıldızlar -->
-        <g fill="#fef9c3" opacity="0.85">
-          <circle cx="95" cy="42" r="1.5" />
-          <circle cx="180" cy="70" r="1.2" />
-          <circle cx="310" cy="30" r="1.8" />
-          <circle cx="420" cy="85" r="1.2" />
-          <circle cx="540" cy="48" r="1.5" />
-          <circle cx="670" cy="36" r="1.8" />
-          <circle cx="760" cy="78" r="1.3" />
-          <circle cx="860" cy="44" r="1.6" />
-          <circle cx="910" cy="95" r="1.2" />
-          <circle cx="240" cy="115" r="1.2" />
-          <circle cx="610" cy="105" r="1.4" />
-        </g>
-
-        <!-- Hilal Ay -->
-        <path d="M275 38 A18 18 0 1 0 296 58 A14 14 0 1 1 275 38 Z" fill="#fef08a" opacity="0.9" />
-
-        <!-- Uzak Deniz ve Dalgalar -->
-        <rect x="0" y="278" width="960" height="82" fill="#0b1f52" />
-        <path d="M0 302 Q20 295 40 302 T80 302 T120 302 T160 302 T200 302 T240 302 T280 302 T320 302 T360 302 T400 302 T440 302 T480 302 T520 302 T560 302 T600 302 T640 302 T680 302 T720 302 T760 302 T800 302 T840 302 T880 302 T920 302 T960 302 L960 360 L0 360 Z" fill="url(#seaGrad)" />
-
-        <!-- Ufuktaki Nostaljik Minik Vapur ve Dumanı -->
-        <g transform="translate(570, 276)">
-          <ellipse cx="-18" cy="-14" rx="14" ry="7" fill="#94a3b8" opacity="0.45" />
-          <ellipse cx="-34" cy="-19" rx="11" ry="5" fill="#94a3b8" opacity="0.3" />
-          <rect x="-4" y="-8" width="5" height="9" fill="#334155" />
-          <path d="M-12 0 L22 0 L16 8 L-8 8 Z" fill="#1e293b" />
-        </g>
-
-        <!-- Sol Kayalık (Katmanlı Nostaljik Uçurum) -->
-        <path d="M0 205 Q120 198 272 220 L272 252 Q210 262 145 275 Q85 295 68 360 L0 360 Z" fill="url(#cliffWallGrad)" stroke="#2b0909" stroke-width="2" />
-        <path d="M0 202 Q135 190 272 216 L266 238 Q135 230 0 245 Z" fill="url(#cliffTopGrad)" stroke="#431407" stroke-width="2" />
-
-        <!-- Sağ Kayalık (Katmanlı Nostaljik Uçurum) -->
-        <path d="M960 205 Q840 198 688 220 L688 252 Q750 262 815 275 Q875 295 892 360 L960 360 Z" fill="url(#cliffWallGrad)" stroke="#2b0909" stroke-width="2" />
-        <path d="M960 202 Q825 190 688 216 L694 238 Q825 230 960 245 Z" fill="url(#cliffTopGrad)" stroke="#431407" stroke-width="2" />
-
-        <!-- Budaklı Kütük Köprü -->
-        <g>
-          <!-- Ana Kütük -->
-          <path d="M254 214 Q480 236 706 214 L706 238 Q480 260 254 238 Z" fill="url(#logGrad)" stroke="#290f02" stroke-width="2.5" />
-          <!-- Ahşap Damar Çizgileri -->
-          <path d="M275 224 Q380 232 480 238 Q580 234 685 224" stroke="#451a03" stroke-width="1.5" fill="none" opacity="0.7" />
-          <path d="M295 232 Q420 246 540 242 Q620 238 670 232" stroke="#451a03" stroke-width="1.5" fill="none" opacity="0.6" />
-          <!-- Küçük Kesik Dallar (Budaklar) -->
-          <path d="M312 238 L302 250 L309 253 L320 240 Z" fill="#5c2109" stroke="#290f02" stroke-width="1.5" />
-          <path d="M485 232 L478 218 L486 216 L494 232 Z" fill="#5c2109" stroke="#290f02" stroke-width="1.5" />
-          <path d="M615 240 L626 254 L633 250 L624 238 Z" fill="#5c2109" stroke="#290f02" stroke-width="1.5" />
-          <!-- Kütüğün Kesik Uçları -->
-          <ellipse cx="254" cy="226" rx="6" ry="12" fill="#d97706" stroke="#290f02" stroke-width="2" />
-          <ellipse cx="706" cy="226" rx="6" ry="12" fill="#d97706" stroke="#290f02" stroke-width="2" />
-        </g>
-      </svg>
+      <img src="assets/bg.webp" alt="Fırat Üniversitesi Köprü Sahnesi" class="stage-bg" />
 
       <!-- Karakterler ve Fener Katmanı -->
       <div class="world">
@@ -125,7 +41,7 @@
           <div id="left-characters" class="cliff-characters"></div>
         </div>
 
-        <!-- Orta Kütük Köprü Alanı -->
+        <!-- Orta Köprü Alanı -->
         <div class="bridge-zone">
           <div id="idle-lantern" class="idle-lantern right"></div>
           <div id="bridge-walkers" class="bridge-walkers"></div>
