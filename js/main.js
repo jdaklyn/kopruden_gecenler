@@ -4,6 +4,7 @@ import { render, createSpriteElement } from "./ui.js";
 
 const goBtn = document.getElementById("go-btn");
 const restartBtn = document.getElementById("restart-btn");
+const overlayRestartBtn = document.getElementById("overlay-restart-btn");
 const bridgeWalkers = document.getElementById("bridge-walkers");
 const timeLeftEl = document.getElementById("time-left");
 
@@ -68,14 +69,16 @@ function animateCrossing() {
   }, totalDurationMs);
 }
 
-goBtn.addEventListener("click", animateCrossing);
-
-restartBtn.addEventListener("click", () => {
+function handleRestart() {
   if (gameState.isCrossing) return;
   bridgeWalkers.innerHTML = "";
   resetState();
   render(handleCharacterClick);
-});
+}
+
+goBtn.addEventListener("click", animateCrossing);
+restartBtn.addEventListener("click", handleRestart);
+overlayRestartBtn.addEventListener("click", handleRestart);
 
 resetState();
 render(handleCharacterClick);

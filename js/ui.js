@@ -9,6 +9,12 @@ const moveCountEl = document.getElementById("move-count");
 const statusEl = document.getElementById("status-message");
 const goBtn = document.getElementById("go-btn");
 
+const overlayEl = document.getElementById("game-overlay");
+const overlayCardEl = overlayEl.querySelector(".overlay-card");
+const overlayTitleEl = document.getElementById("overlay-title");
+const overlayDescEl = document.getElementById("overlay-desc");
+const overlayRestartBtn = document.getElementById("overlay-restart-btn");
+
 // Nostaljik Gaz Lambası SVG'si
 const LANTERN_SVG = `
   <svg viewBox="0 0 32 42" width="100%" height="100%">
@@ -206,5 +212,22 @@ export function render(onCharacterClick, hiddenIds = []) {
     );
     const stepCost = Math.max(...selectedChars.map((c) => c.time));
     statusEl.textContent = `Bu geçiş ${stepCost} saniye sürecek. Hazırsan GO!`;
+  }
+
+  // Oyun Bitti (Kazandınız / Kaybettiniz) Ekranını Güncelle
+  if (gameState.status === "won") {
+    overlayEl.classList.remove("hidden");
+    overlayCardEl.className = "overlay-card win";
+    overlayTitleEl.textContent = "KAZANDINIZ! 🎉";
+    overlayDescEl.textContent = `Herkes ${30 - gameState.timeLeft} saniyede ve ${gameState.moves} hamlede karşıya geçti!`;
+    overlayRestartBtn.textContent = "Tekrar Oyna";
+  } else if (gameState.status === "lost") {
+    overlayEl.classList.remove("hidden");
+    overlayCardEl.className = "overlay-card lose";
+    overlayTitleEl.textContent = "KAYBETTİNİZ!";
+    overlayDescEl.textContent = "Süre doldu, fener söndü! 🕯️";
+    overlayRestartBtn.textContent = "Tekrar Dene";
+  } else {
+    overlayEl.classList.add("hidden");
   }
 }
