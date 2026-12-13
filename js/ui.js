@@ -197,10 +197,10 @@ export function render(onCharacterClick, hiddenIds = []) {
 
   statusEl.className = "status-message";
   if (gameState.status === "won") {
-    statusEl.textContent = `Tebrikler! Herkes ${30 - gameState.timeLeft} saniyede karşıya geçti! 🎉`;
+    statusEl.textContent = `Tebrikler! Herkes ${30 - gameState.timeLeft} saniyede karşıya geçti!`;
     statusEl.classList.add("win");
   } else if (gameState.status === "lost") {
-    statusEl.textContent = "Süre doldu, fener söndü! Tekrar dene. 🕯️";
+    statusEl.textContent = "Süre doldu, fener söndü! Tekrar dene.";
     statusEl.classList.add("lose");
   } else if (gameState.isCrossing) {
     statusEl.textContent = "Köprüden geçiliyor...";
@@ -218,14 +218,14 @@ export function render(onCharacterClick, hiddenIds = []) {
   if (gameState.status === "won") {
     overlayEl.classList.remove("hidden");
     overlayCardEl.className = "overlay-card win";
-    overlayTitleEl.textContent = "KAZANDINIZ! 🎉";
+    overlayTitleEl.textContent = "KAZANDINIZ!";
     overlayDescEl.textContent = `Herkes ${30 - gameState.timeLeft} saniyede ve ${gameState.moves} hamlede karşıya geçti!`;
     overlayRestartBtn.textContent = "Tekrar Oyna";
   } else if (gameState.status === "lost") {
     overlayEl.classList.remove("hidden");
     overlayCardEl.className = "overlay-card lose";
     overlayTitleEl.textContent = "KAYBETTİNİZ!";
-    overlayDescEl.textContent = "Süre doldu, fener söndü! 🕯️";
+    overlayDescEl.textContent = "Süre doldu, fener söndü!";
     overlayRestartBtn.textContent = "Tekrar Dene";
   } else {
     overlayEl.classList.add("hidden");
